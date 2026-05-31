@@ -2,16 +2,11 @@ import React from 'react';
 import { useState, useEffect } from "react";
 
 const App = () => {
-
-  // getting data from localStorage
   const storedData =JSON.parse(window.localStorage.getItem("formdata")) || {};
 
-  // useState
   let [name, setName] = useState(storedData.name || "");
   let [email, setEmail] = useState(storedData.email || "");
   let [isActive, setActive] = useState(storedData.isActive || false);
-
-  // save form data in localStorage
   useEffect(() => {
 
     window.localStorage.setItem(
